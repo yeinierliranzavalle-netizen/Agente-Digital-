@@ -49,9 +49,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
     return this._services;
   }
 
-  // ============================================================
-  // RPC: COMUNICACIÓN CON LOS GENIOS Y SANDBOX
-  // ============================================================
   async invocarTuring(codigo: string, contexto: string) {
     const id = this.env.TURING_AGENT.idFromName("main");
     const stub = this.env.TURING_AGENT.get(id) as any;
@@ -70,9 +67,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
     return await stub.ejecutarEnGitHub(codigo, lenguaje);
   }
 
-  // ============================================================
-  // HERRAMIENTAS DE GITHUB (Memoria a largo plazo)
-  // ============================================================
   async leerDeGitHub(path: string, repo: string = "Prometeo") {
     const url = `https://api.github.com/repos/yeinierliranzavalle-netizen/${repo}/contents/${path}`;
     const res = await fetch(url, {
@@ -102,9 +96,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
     return res.ok;
   }
 
-  // ============================================================
-  // RESTO DEL CÓDIGO ORIGINAL DE TALORYS
-  // ============================================================
   override async onStart(): Promise<void> {
     const services = this.services;
     try {
