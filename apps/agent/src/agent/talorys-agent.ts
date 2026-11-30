@@ -16,11 +16,6 @@ import { semanticNeighbors } from "../semantic/neighbors";
 import { CLEF_MODEL, type ClefRun } from "../memory/conflict";
 import { elegirModelo } from "../ai/workers-ai";
 
-// ESTO ES CLAVE PARA QUE CLOUDFLARE REGISTRE LOS NUEVOS DOs
-export { TuringAgent } from "../agents/turing-agent";
-export { TeslaAgent } from "../agents/tesla-agent";
-export { SandboxAgent } from "../agents/sandbox-agent";
-
 interface AgentState { unread: number; }
 interface AutomationPayload { automationId: string; }
 const api = createApi();
@@ -57,7 +52,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
   // ============================================================
   // RPC: COMUNICACIÓN CON LOS GENIOS Y SANDBOX
   // ============================================================
-  
   async invocarTuring(codigo: string, contexto: string) {
     const id = this.env.TURING_AGENT.idFromName("main");
     const stub = this.env.TURING_AGENT.get(id) as any;
@@ -79,7 +73,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
   // ============================================================
   // HERRAMIENTAS DE GITHUB (Memoria a largo plazo)
   // ============================================================
-  
   async leerDeGitHub(path: string, repo: string = "Prometeo") {
     const url = `https://api.github.com/repos/yeinierliranzavalle-netizen/${repo}/contents/${path}`;
     const res = await fetch(url, {
@@ -90,7 +83,6 @@ export class TalorysAgent extends Agent<Env, AgentState> {
 
   async escribirEnGitHub(path: string, contenido: string, repo: string = "Prometeo") {
     const url = `https://api.github.com/repos/yeinierliranzavalle-netizen/${repo}/contents/${path}`;
-    // Necesitamos obtener el SHA si el archivo ya existe
     const getRes = await fetch(url, { headers: { "Authorization": `Bearer ${this.env.GITHUB_TOKEN}` } });
     let sha = undefined;
     if (getRes.ok) {
