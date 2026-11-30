@@ -1,18 +1,15 @@
+import { getAgentByName } from "agents";
+import { AGENT_INSTANCE_NAME } from "@talorys/shared";
+import type { Env } from "./env";
+
+// Importamos todos los Durable Objects (incluyendo el original)
 import { TalorysAgent } from "./agent/talorys-agent";
 import { TuringAgent } from "./agents/turing-agent";
 import { TeslaAgent } from "./agents/tesla-agent";
 import { SandboxAgent } from "./agents/sandbox-agent";
 
-// Aquí le decimos a Cloudflare que estos son los Durable Objects
+// Exportación única y correcta para que Cloudflare los registre
 export { TalorysAgent, TuringAgent, TeslaAgent, SandboxAgent };
-
-// (Mantén el resto de tu archivo original aquí abajo si lo tenías)
-
-import { getAgentByName } from "agents";
-import { AGENT_INSTANCE_NAME } from "@talorys/shared";
-import type { Env } from "./env";
-
-export { TalorysAgent } from "./agent/talorys-agent";
 
 /**
  * Backend entry point. The installer deploys it with workers_dev and preview
