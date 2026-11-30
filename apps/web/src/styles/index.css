@@ -205,3 +205,41 @@ select:focus-visible {
   /* biome-ignore lint/complexity/noImportantStyles: reduced motion must override component animations */
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+:root {
+  --bg-base: #050505;
+  --bg-panel: #0a0a0f;
+  --border-color: #1a1a2e;
+  --text-main: #e0e0e0;
+  --accent-cyan: #00e5ff;
+  --accent-violet: #7a5cff;
+}
+
+body {
+  background-color: var(--bg-base) !important;
+  color: var(--text-main) !important;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace !important;
+}
+
+.card, .panel, .bg-white, .bg-gray-50 {
+  background-color: var(--bg-panel) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+input, textarea {
+  background-color: #000 !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--accent-cyan) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+input:focus, textarea:focus { border-color: var(--accent-cyan) !important; outline: none; }
+
+button {
+  background: linear-gradient(135deg, var(--accent-violet), #4a3aff) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-weight: bold !important;
+}
+button:hover { box-shadow: 0 0 15px rgba(122, 92, 255, 0.4) !important; }
