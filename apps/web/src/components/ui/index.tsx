@@ -1,3 +1,13 @@
+import { TalorysAgent } from "./agent/talorys-agent";
+import { TuringAgent } from "./agents/turing-agent";
+import { TeslaAgent } from "./agents/tesla-agent";
+import { SandboxAgent } from "./agents/sandbox-agent";
+
+// Exportar explícitamente los Durable Objects para Cloudflare
+export { TalorysAgent, TuringAgent, TeslaAgent, SandboxAgent };
+
+// Si tenías un export default (Hono/API) aquí abajo, mantenlo. Si no, este archivo solo necesita los exports de arriba.
+
 import {
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
