@@ -1,3 +1,13 @@
+import { TalorysAgent } from "./agent/talorys-agent";
+import { TuringAgent } from "./agents/turing-agent";
+import { TeslaAgent } from "./agents/tesla-agent";
+import { SandboxAgent } from "./agents/sandbox-agent";
+
+// Aquí le decimos a Cloudflare que estos son los Durable Objects
+export { TalorysAgent, TuringAgent, TeslaAgent, SandboxAgent };
+
+// (Mantén el resto de tu archivo original aquí abajo si lo tenías)
+
 import { getAgentByName } from "agents";
 import { AGENT_INSTANCE_NAME } from "@talorys/shared";
 import type { Env } from "./env";
